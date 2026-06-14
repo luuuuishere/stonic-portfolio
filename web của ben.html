@@ -64,8 +64,8 @@
         }
 
         #about {
-            background: linear-gradient(135deg, rgba(15, 23, 42, 0.95), rgba(70, 37, 122, 0.90));
-            background-attachment: fixed;
+            background: linear-gradient(180deg, #000000 0%, #8B0000 100%);
+            background-attachment: scroll;
             color: white;
             box-shadow: 0 2px 20px rgba(0, 0, 0, 0.2);
         }
@@ -108,6 +108,10 @@
             color: white;
         }
 
+        #skills h2 {
+            color: white;
+        }
+
         h2 {
             color: #667eea;
             margin-bottom: 20px;
@@ -142,7 +146,7 @@
         }
 
         .projects-carousel .project-card {
-            flex: 0 0 320px;
+            flex: 0 0 400px;
             scroll-snap-align: start;
         }
 
@@ -171,6 +175,9 @@
             color: #667eea;
             margin-bottom: 8px;
             font-size: 20px;
+            font-family: 'Arial Black', 'Trebuchet MS', sans-serif;
+            font-weight: 900;
+            letter-spacing: 1px;
         }
 
         .project-card p {
@@ -211,7 +218,7 @@
         .skills-grid-inner {
             display: flex;
             gap: 8px;
-            animation: scrollSkills 16s linear infinite;
+            animation: scrollSkills 28s linear infinite;
         }
 
         .skill-card {
@@ -269,6 +276,18 @@
             background: #764ba2;
         }
 
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.9s ease-out, transform 0.9s ease-out;
+            will-change: opacity, transform;
+        }
+
+        .reveal.reveal-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
         footer {
             background: #333;
             color: white;
@@ -291,52 +310,55 @@
     <!-- Navigation -->
     <nav>
         <a href="#about">About</a>
-        <a href="#projects">Projects</a>
-        <a href="#skills">Skills</a>
+        <a href="#projects">VENUE PLAYED</a>
+        <a href="#skills">ON STAGE</a>
         <a href="#contact">Contact</a>
     </nav>
 
     <!-- Main Content -->
     <div class="container">
         <!-- About Section -->
-        <section id="about">
+        <section id="about" class="reveal">
             <h2>About Me</h2>
             <div class="about-content">
-                <p>Hello! I'm Ben, a passionate web developer with experience in creating beautiful and functional websites. I love learning new technologies and building projects that make a difference.</p>
-                <p>When I'm not coding, you can find me exploring new design trends, contributing to open-source projects, or enjoying time with friends.</p>
+                <p><strong>Hi everyone, I'm STONIC.</strong><br>
+I bring music that moves people beyond the dance floor.<br>
+Every beat, transition, and moment is crafted to create a powerful connection with the crowd.<br>
+I don't just play tracks — I build an atmosphere.<br>
+Feel the vibe. Move without limits.</p>
             </div>
         </section>
 
         <!-- Projects Section -->
-        <section id="projects">
+        <section id="projects" class="reveal">
             <h2>VENUE PLAYED</h2>
             <div class="projects-carousel">
                 <div class="project-card">
                     <div class="thumb" style="background-image: url('stonic%20(1).png'); background-position: center 30%;"></div>
                     <div class="card-body">
-                        <h3>Stonic Live Promo</h3>
-                        <p>Visual promo site for live events and press kit. Built with responsive layout and media-focused design.</p>
-                        <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">Design</span></div>
+                        <h3>SAIGON</h3>
+                        <p>MISS SAIGON<br>cabana<br>86 Pho tay<br>Spice martket<br>Pataya food & beef<br>3sanh plus</p>
+                        <div class="tags"><span class="tag">Events</span><span class="tag">Venues</span></div>
                         <div class="actions"><a href="#">View</a><a href="#">Source</a></div>
                     </div>
                 </div>
 
                 <div class="project-card">
-                    <div class="thumb" style="background-color:#333"></div>
+                    <div class="thumb" style="background-image: url('stonic%20(1).png'); background-position: center 30%;"></div>
                     <div class="card-body">
-                        <h3>Event Booking</h3>
-                        <p>Simple booking and schedule UI for DJ events, with contact integration and calendar export.</p>
-                        <div class="tags"><span class="tag">JS</span><span class="tag">UX</span></div>
+                        <h3>BINHDUONG</h3>
+                        <p>Tipsy social club tdm<br>The face club<br>Kyoto bd<br>Samurai bd</p>
+                        <div class="tags"><span class="tag">Events</span><span class="tag">Venues</span></div>
                         <div class="actions"><a href="#">View</a><a href="#">Source</a></div>
                     </div>
                 </div>
 
                 <div class="project-card">
-                    <div class="thumb" style="background-color:#222"></div>
+                    <div class="thumb" style="background-image: url('stonic%20(1).png'); background-position: center 30%;"></div>
                     <div class="card-body">
-                        <h3>Mix Archive</h3>
-                        <p>Audio-first page showcasing past mixes with streaming player and download links.</p>
-                        <div class="tags"><span class="tag">Audio</span><span class="tag">Frontend</span></div>
+                        <h3>COMING SOON</h3>
+                        <p>...</p>
+                        <div class="tags"><span class="tag">Stay</span><span class="tag">Tuned</span></div>
                         <div class="actions"><a href="#">View</a><a href="#">Source</a></div>
                     </div>
                 </div>
@@ -344,8 +366,8 @@
         </section>
 
         <!-- Skills Section -->
-        <section id="skills">
-            <h2>Skills</h2>
+        <section id="skills" class="reveal">
+            <h2>ON STAGE</h2>
             <div class="skills-grid">
                 <div class="skills-grid-inner">
                     <div class="skill-card" style="background-image: url('b1.jpg');"></div>
@@ -377,7 +399,7 @@
         </section>
 
         <!-- Contact Section -->
-        <section id="contact">
+        <section id="contact" class="reveal">
             <h2>Get In Touch</h2>
             <form class="contact-form">
                 <input type="text" placeholder="Your Name" required>
@@ -392,5 +414,23 @@
     <footer>
         <p>&copy; 2024 Stonic - DJ. All rights reserved. | <a href="#">Privacy Policy</a></p>
     </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const revealElements = document.querySelectorAll('.reveal');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('reveal-visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.15,
+            });
+
+            revealElements.forEach(element => observer.observe(element));
+        });
+    </script>
 </body>
 </html>

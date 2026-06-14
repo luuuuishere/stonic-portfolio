@@ -269,6 +269,18 @@
             background: #764ba2;
         }
 
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.9s ease-out, transform 0.9s ease-out;
+            will-change: opacity, transform;
+        }
+
+        .reveal.reveal-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
         footer {
             background: #333;
             color: white;
@@ -299,7 +311,7 @@
     <!-- Main Content -->
     <div class="container">
         <!-- About Section -->
-        <section id="about">
+        <section id="about" class="reveal">
             <h2>About Me</h2>
             <div class="about-content">
                 <p>Hello! I'm Ben, a passionate web developer with experience in creating beautiful and functional websites. I love learning new technologies and building projects that make a difference.</p>
@@ -308,7 +320,7 @@
         </section>
 
         <!-- Projects Section -->
-        <section id="projects">
+        <section id="projects" class="reveal">
             <h2>VENUE PLAYED</h2>
             <div class="projects-carousel">
                 <div class="project-card">
@@ -344,7 +356,7 @@
         </section>
 
         <!-- Skills Section -->
-        <section id="skills">
+        <section id="skills" class="reveal">
             <h2>Skills</h2>
             <div class="skills-grid">
                 <div class="skills-grid-inner">
@@ -377,7 +389,7 @@
         </section>
 
         <!-- Contact Section -->
-        <section id="contact">
+        <section id="contact" class="reveal">
             <h2>Get In Touch</h2>
             <form class="contact-form">
                 <input type="text" placeholder="Your Name" required>
@@ -392,5 +404,23 @@
     <footer>
         <p>&copy; 2024 Stonic - DJ. All rights reserved. | <a href="#">Privacy Policy</a></p>
     </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const revealElements = document.querySelectorAll('.reveal');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('reveal-visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.15,
+            });
+
+            revealElements.forEach(element => observer.observe(element));
+        });
+    </script>
 </body>
 </html>
